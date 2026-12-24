@@ -1,0 +1,38 @@
+/* Keep the very first paint independent of the game fonts and WebGL. */
+#load {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 49%,#49301b 0%,#281a12 55%,#1b110e 100%);
+  text-align: center; color: #fff4df; font: 600 16px/1.45 system-ui,sans-serif;
+  transition: opacity .3s; -webkit-user-select: none; user-select: none;
+}
+#load[hidden],#load [hidden],#load.failed #loadCount,#load.failed .loadTrack { display: none }
+#load.off { opacity: 0; pointer-events: none }
+#load>div { position: relative; width: min(82vw,320px) }
+#load .wheel {
+  width: clamp(55px,13vh,92px); aspect-ratio: 1; margin: 0 auto 22px;
+  border-radius: 50%; box-shadow: 0 5px 0 #b75a18,0 12px 18px #13070188;
+}
+#load .wheel::before {
+  content: ""; display: block; height: 100%; border-radius: 50%; animation: roll 2s linear infinite;
+  background: radial-gradient(circle at 29% 33%, #df7c1c 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 30%, #e58123 0 7%, transparent 8%),
+    radial-gradient(circle at 58% 68%, #cc640f 0 12%, transparent 13%),
+    radial-gradient(circle at 26% 67%, #d9721a 0 5%, transparent 6%),
+    radial-gradient(circle at 45% 48%, #ffdc65, #ffb22b);
+  box-shadow: inset 0 0 0 4px #ffda6b, inset 0 0 0 7px #f49826;
+}
+#loadTitle { font-size: clamp(23px,5vw,30px); line-height: 1.25; font-weight: 850; letter-spacing: -.02em }
+#load .loadTrack { overflow: hidden; margin: 20px 0 10px; height: 9px; border-radius: 8px; background: #1a0d08; box-shadow: 0 1px 0 #ffffff26 }
+#load .loadTrack::before,#load .loadTrack::after { content: ""; display: block; height: 100%; border-radius: inherit }
+#load .loadTrack::before { background: #ffb33f; transform-origin: left; transform: scaleX(var(--progress,.125)); transition: transform .25s }
+#load .loadTrack::after { margin-top: -9px; background: linear-gradient(90deg,transparent,#fff0a696,transparent); width: 55%; animation: scan 1.45s ease infinite }
+#load .loadDetail { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 14px; color: #ecd6bd }
+#loadCount { color: #ffca69; font-variant-numeric: tabular-nums; flex: none }
+#loadNote { margin-top: 14px; font-size: 14px; font-weight: 450; color: #f1d9bf }
+#loadRetry { background: #ffc456; color: #351908; font: 700 16px system-ui,sans-serif; padding: 12px 20px; border-radius: 12px; border: 0; cursor: pointer; margin-top: 15px }
+#load.failed .wheel::before { animation: none }
+#load.failed .loadDetail { display: block; margin-top: 12px }
+@keyframes roll { to { transform: rotate(1turn) } }
+@keyframes scan { from { transform: translateX(-110%) } to { transform: translateX(195%) } }
+@media(max-height:360px) { #load .wheel { width: 42px; margin-bottom: 12px } #load .loadTrack { margin-top: 12px } }
+@media(prefers-reduced-motion:reduce) { #load .wheel::before,#load .loadTrack::after { animation: none } #load .loadTrack::before { transition: none } }

@@ -1,0 +1,106 @@
+#tuner {
+  --panel: #211710f5;
+  --soft: #ffffff0e;
+  --rail: #604c3c;
+  --thumb: #fff1d7;
+  position: fixed; inset: 12px 12px 12px auto; width: clamp(354px,30vw,460px);
+  padding: clamp(12px,1vw,18px); display: flex; flex-direction: column;
+  gap: 11px; color: var(--ivory); font-size: clamp(13px,.88vw,16px); font-weight: 450;
+  background: var(--panel); border: 1px solid #fff0ca26; border-radius: 19px;
+  box-shadow: 0 12px 44px #0d070451; color-scheme: dark; z-index: 2;
+}
+#tuner :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+#tuner button { background: var(--soft); font-weight: 550; border-radius: 7px; padding: 6px; line-height: 1.15 }
+#tuner button:hover { background: #ffffff22 }
+#tuner button:active { transform: translateY(1px) }
+#tuner button[aria-pressed=true] { background: var(--ivory); color: var(--oak) }
+#tuner header,#tuner footer,#tuner [data-close],#tuner [data-reset-all] { display: flex; align-items: center; gap: 8px }
+#tuner h2 { font: 700 1.35em/1.2 RollyText,sans-serif; letter-spacing: -.025em }
+#tuner .live { display: flex; align-items: center; gap: 4px; color: #b3dca1; text-transform: uppercase; font-weight: 650; font-size: .72em; letter-spacing: .07em }
+#tuner .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+#tuner [data-close] { margin-left: auto; color: var(--faint); background: none; padding: 3px }
+#tuner [data-close] .icon { width: 18px; height: 18px }
+#tuner .rides,#tuner nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; font-size: .9em }
+#tuner .rides button { display: grid; align-items: center; justify-items: center; position: relative; padding: 6px 2px; gap: 3px; border-radius: 9px }
+#tuner .rides sup { position: absolute; left: 6px; top: 5px; font-size: .85em; opacity: .74 }
+#tuner .rideIcon { width: clamp(29px,3.55vh,44px); height: auto }
+#tuner nav button { position: relative; padding: .58em 1px; font-size: .97em; letter-spacing: -.02em }
+#tuner nav button:last-child { grid-column: span 3 }
+#tuner .edited::after { content: ""; position: absolute; width: 5px; height: 5px; background: var(--amber); border-radius: 50%; top: 3px; right: 3px }
+#tuner .edited[aria-pressed=true]::after { background: #b2500c }
+#tuner .settings { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #7a6655 transparent; margin: 0 -5px; padding: 0 7px 0 5px; overscroll-behavior: contain }
+#tuner .setting { padding: 5px 2px 4px; border-top: 1px solid #ffead813 }
+#tuner .setting:first-child { border-top: 0 }
+#tuner .setting>div:first-child { display: flex; align-items: center; gap: 6px; min-height: 24px }
+#tuner .setting>div>span { margin-right: auto; line-height: 1.13 }
+#tuner .adjusted { --thumb: var(--amber) }
+#tuner .restore { background: transparent; color: #d1b098; padding: 2px 3px; font-size: .9em }
+#tuner .amount { display: flex; align-items: baseline; gap: 3px; color: var(--thumb); font-variant-numeric: tabular-nums }
+#tuner .amount small { font-weight: 400; font-size: .86em; opacity: .88 }
+#tuner input[type=number] {
+  -webkit-appearance: none; appearance: textfield; border: none; outline: none; padding: 2px; width: 5.3ch;
+  font: 650 1em/1.2 RollyText,sans-serif; text-align: right; font-variant-numeric: tabular-nums;
+  color: inherit; border-radius: 4px; background: none; user-select: text;
+}
+#tuner input::-webkit-outer-spin-button,#tuner input::-webkit-inner-spin-button { appearance: none; margin: 0 }
+#tuner input[type=number]:is(:hover,:focus) { background: #ffffff17; box-shadow: inset 0 0 0 1px #ffffff35 }
+#tuner input[type=number]:invalid { color: #ff9581 }
+#tuner .scope { font-size: .78em; border: 1px solid #ffffff25; background: none; padding: 2px 8px; color: #dbc4ac; border-radius: 5px }
+#tuner .scope[aria-pressed=true] { color: var(--amber); border-color: #ffc56885; background: #ffc5680f }
+#tuner input[type=range] {
+  display: block; margin: 0; height: 20px; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: none;
+  background: transparent; --active: #c8ad92;
+  --track: linear-gradient(to right, transparent calc(var(--default) - 1px), #fff6db87 calc(var(--default) - 1px), #fff6db87 calc(var(--default) + 1px),transparent calc(var(--default) + 1px)),linear-gradient(to right,var(--active) var(--fill), var(--rail) var(--fill));
+}
+#tuner .adjusted input[type=range] { --active: var(--amber) }
+#tuner input::-webkit-slider-runnable-track { background: var(--track); height: 5px; border-radius: 6px }
+#tuner input::-moz-range-track { background: var(--track); height: 5px; border-radius: 6px }
+#tuner input::-webkit-slider-thumb { background: var(--thumb); border: 2px solid #352316; border-radius: 50%; height: 15px; width: 15px; margin-top: -5px; appearance: none; -webkit-appearance: none }
+#tuner input::-moz-range-thumb { background: var(--thumb); border: 2px solid #352316; border-radius: 50%; height: 12px; width: 12px }
+#tuner input[type=checkbox] { appearance: none; width: 35px; height: 19px; padding: 3px; margin: 0; background: var(--rail); border-radius: 20px; cursor: pointer }
+#tuner input[type=checkbox]::after { content: ""; display: block; width: 13px; height: 13px; background: var(--ivory); border-radius: 50%; transition: transform .1s }
+#tuner input[type=checkbox]:checked { background: var(--thumb) }
+#tuner input[type=checkbox]:checked::after { background: var(--oak); transform: translateX(16px) }
+#tuner .choices { display: flex; gap: 4px; font-size: .9em; margin: 3px 0 }
+#tuner .choices>* { flex: 1 }
+#tuner .adjusted .choices [aria-pressed=true] { background: var(--amber) }
+#tuner .other { display: flex; align-items: center; gap: 7px; width: 100%; margin-top: 8px; padding: 9px }
+#tuner .other span { margin-left: auto }
+#tuner .stridePreset { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px; width: 100%; text-align: left; padding: 12px; margin-top: 12px; color: var(--amber) }
+#tuner .stridePreset small { font-size: .9em; color: var(--ivory); font-weight: 450 }
+#tuner .stridePreset svg { grid-area: 1 / 2 / 3 / 3; width: 1.2em; height: 1.2em }
+#tuner .empty { color: var(--faint) }
+#tip { font-size: .85em; line-height: 1.36; padding: .7em .8em; border-radius: 8px; min-height: 4.16em; background: #fff6de0d; color: #ddcbbd }
+#tuner .instruments { display: grid; grid-template-columns: .9fr 1.26fr 1.17fr .78fr; gap: 9px }
+#tuner .instruments span { color: var(--faint); font-size: .8em }
+#tuner .instruments b { display: block; font-size: .9em; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap }
+#tuner .instruments i { display: block; border-radius: 3px; height: 4px; margin-top: 5px; background: linear-gradient(to right,var(--amber) var(--fill,0%),var(--rail) var(--fill,0%)) }
+#tuner .danger { --amber: #ff6e46; color: var(--amber) }
+#tuner footer { padding-top: 10px; border-top: 1px solid var(--line) }
+#tuner [data-save] { background: #68513e; padding: 8px 18px }
+#tuner [data-save].dirty { background: var(--amber); color: var(--oak) }
+#tuner [data-reset-all] { margin-left: auto; padding: 8px 11px }
+#tuner footer output { font-weight: 500; font-size: .83em; color: var(--amber) }
+@media(max-height:790px) {
+  #tuner { gap: 7px; inset: 8px 8px 8px auto; padding: 10px 12px; font-size: 13px }
+  #tuner nav button { padding: 5px 1px } #tuner .setting { padding: 2px 1px }
+  #tuner footer { padding-top: 6px }
+}
+@media(max-height:560px) {
+  #tuner { inset: 3px 4px 3px auto; border-radius: 12px; gap: 4px; font-size: 12px; padding: 6px 10px; width: min(365px,52vw) }
+  #tuner .rides,#tuner nav { gap: 3px }
+  #tuner .rides button { padding: 4px 1px; font-size: 0 } #tuner .rideIcon { width: 22px }
+  #tuner [data-close] { padding: 0 }
+  #tuner nav button { padding: 4px 0 } #tuner .setting { padding: 1px }
+  #tip { display: none }
+  #tuner footer { padding-top: 4px } #tuner [data-save],#tuner [data-reset-all] { padding: 5px 9px }
+}
+@media(max-width:740px) and (orientation:portrait) {
+  #tuner { inset: auto 5px 6px 5px; width: auto; height: min(64dvh,650px); font-size: 12px; border-radius: 16px; padding: 9px 12px; gap: 6px }
+  #tuner .rides button { padding: 4px 1px }
+  #tuner .rideIcon { width: 25px }
+  #tuner nav button { padding: 5px 1px }
+  #tuner .setting { padding-top: 3px }
+  #tuner footer { padding-top: 5px }
+  #tip { display: none }
+}

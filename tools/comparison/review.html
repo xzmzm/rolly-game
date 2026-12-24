@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolly · Motion review</title>
+<style>
+/* fonts */
+*{box-sizing:border-box}
+body{margin:0;padding:0 16px 16px;background:#100e0c;color:#fff0d8;font:450 14px/1.4 Rubik,sans-serif;color-scheme:dark}
+main{width:min(1340px,100%,max(780px,calc((100svh - 269px)*16/9)));margin:auto}
+header,section,footer,nav,h1{display:flex;align-items:center;gap:8px}
+header,section,footer{justify-content:space-between;flex-wrap:wrap}
+header{padding:17px 0 14px}
+h1{gap:14px;font-size:16px;font-weight:500;margin:0}
+b{font:400 24px "Bowlby One",sans-serif;color:#ffc35e}
+button,select{font:inherit;background:#28231f;color:#dfd1c1;cursor:pointer;min-height:34px;border:0;border-radius:8px;padding:6px 12px}
+button:hover,select:hover{background:#44372a}
+button[aria-pressed=true]{color:#271b14;background:#ffc35e}
+button:focus-visible,select:focus-visible{outline:2px solid #ffd17a;outline-offset:2px}
+video{display:block;cursor:pointer;background:#171311;width:100%;aspect-ratio:16/9;border-radius:12px}
+#play{min-width:68px;background:#ffc35e;color:#271b14}
+#track{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+#time{flex:1;min-width:0;accent-color:#ffc35e;cursor:pointer}
+section{padding:9px 0 11px}
+output{font-variant-numeric:tabular-nums;font-size:13px}
+#shots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#shots button{text-align:left;min-height:54px;padding:7px 10px;border-left:3px solid transparent;font-size:13px;line-height:1.2}
+#shots button[aria-current=true]{border-color:#ffc35e;color:#ffcb79;background:#362a1e}
+#shots span{display:block;color:#bfad97;font-size:11px;font-weight:550;margin-bottom:4px}
+footer{margin-top:13px;color:#b7a998;font-size:13px}
+@media(max-width:810px){#shots{grid-template-columns:repeat(4,1fr)}nav{gap:5px}button,select{padding:6px 9px}body{padding:0 10px 14px}header{padding:12px 0}}
+@media(max-width:520px){#shots{grid-template-columns:repeat(2,1fr)}section nav{justify-content:space-between;width:100%}header nav{width:100%}header button{flex:1}footer{font-size:12px}}
+</style>
+<main>
+<header><h1><b>ROLLY</b> Motion review</h1>
+<nav id="views" aria-label="View">
+<button data-view="comparison" aria-pressed="true">Current</button>
+<button data-view="previous" aria-pressed="false">Previous</button>
+<button data-view="ride" aria-pressed="false">Game only</button>
+</nav></header>
+<video playsinline preload="auto" src="Rolly-comparison.mp4" aria-label="Gameplay comparison"></video>
+<div id="track">
+<button id="play">Play</button>
+<input id="time" type="range" min="0" step="1" value="0" aria-label="Frame">
+<button id="mute">Mute</button>
+<button id="full">Full screen</button>
+</div>
+<section>
+<nav aria-label="Frame controls">
+<button id="back" aria-label="Previous frame" title="Left arrow">−1 frame</button>
+<button id="next" aria-label="Next frame" title="Right arrow">+1 frame</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+</nav>
+<output></output>
+</section>
+<nav id="shots" aria-label="Jump to a chapter"></nav>
+<footer><span>Matched by action · Audio from the selected build · Use ← and → to step</span></footer>
+</main>
+<script>
+const { fps, frames, shots, previous } = /* data */;
+const find = s => document.querySelector(s);
+const v = find('video'), speed = find('#speed'), chapters = find('#shots');
+if (!previous) find('[data-view=previous]').hidden = true;
+const frame = () => Math.min(frames - 1, Math.floor(v.currentTime * fps + .0001));
+function seek(i) {
+  v.currentTime = (Math.max(0, Math.min(frames - 1, i)) + .02) / fps;
+}
+function step(d) {
+  v.pause();
+  seek(frame() + d);
+}
+const playBtn = find('#play'), mute = find('#mute'), track = find('#time');
+track.max = frames - 1;
+track.oninput = () => { v.pause(); seek(Number(track.value)); };
+function toggle() {
+  if (v.paused) v.play().catch(() => {});
+  else v.pause();
+}
+playBtn.onclick = toggle;
+v.onclick = () => { if (!v.controls) toggle(); };
+v.onplay = () => playBtn.textContent = 'Pause';
+v.onpause = () => playBtn.textContent = 'Play';
+mute.onclick = () => { v.muted = !v.muted; };
+v.onvolumechange = () => mute.textContent = v.muted ? 'Unmute' : 'Mute';
+find('#full').onclick = () => {
+  if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+  else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+};
+document.onfullscreenchange = () => { v.controls = document.fullscreenElement === v; };
+find('#back').onclick = () => step(-1);
+find('#next').onclick = () => step(1);
+speed.onchange = () => v.playbackRate = Number(speed.value);
+document.onkeydown = e => {
+  if (e.target.matches('select,video,input') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Space' && !e.target.matches('button')) { e.preventDefault(); toggle(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    step(e.key === 'ArrowRight' ? 1 : -1);
+  }
+};
+for (const btn of document.querySelectorAll('[data-view]')) btn.onclick = () => {
+  if (btn.getAttribute('aria-pressed') === 'true') return;
+  const time = frame(), play = !v.paused;
+  for (const b of btn.parentElement.children) b.setAttribute('aria-pressed', b === btn);
+  v.onloadedmetadata = () => {
+    seek(time);
+    v.playbackRate = Number(speed.value);
+    if (play) v.play().catch(() => {});
+  };
+  v.src = 'Rolly-' + btn.dataset.view + '.mp4';
+};
+shots.forEach(({ title, start }, i) => {
+  const b = document.createElement('button'), n = document.createElement('span');
+  n.textContent = String(i+1).padStart(2, '0');
+  b.append(n, title);
+  b.onclick = () => seek(start);
+  chapters.append(b);
+});
+function update() {
+  const f = frame(), i = shots.findLastIndex(s => s.start <= f);
+  track.value = f;
+  find('output').textContent = shots[i].title + '   ·   Frame ' + (f + 1) + ' / ' + frames;
+  [...chapters.children].forEach((b,j) => b.setAttribute('aria-current', i === j));
+}
+v.ontimeupdate = v.onseeked = v.onloadeddata = update;
+v.onerror = () => find('output').textContent = 'Keep the MP4s next to this page to play the review.';
+update();
+</script>
+</html>

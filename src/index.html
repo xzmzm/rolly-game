@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rolly</title>
+<!--LICENSES-->
+<meta name="description" content="Roll five rides through Lantern Hall, tune how they handle, and race six sky courses in Rolly.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>/*LOADING_STYLES*/</style>
+<!--HEAD-->
+</head>
+<body>
+<div id="load">
+  <div>
+    <div class="wheel" aria-hidden="true"></div>
+    <div role="status" aria-live="polite">
+      <div id="loadTitle">Loading Rolly…</div>
+      <div class="loadTrack" aria-hidden="true"></div>
+      <div class="loadDetail"><span id="loadStage"></span><span id="loadCount"></span></div>
+      <div id="loadNote"></div>
+    </div>
+    <button type="button" id="loadRetry" hidden>Try again</button>
+  </div>
+</div>
+<script>/*LOADING_SCRIPT*/</script>
+<style>/*CSS*/</style>
+<canvas id="c" aria-label="Rolly game view"></canvas>
+<div id="hud" hidden>
+  <div id="count"><svg class="wg"><use href="#i-wedge"/></svg><b id="n">0</b><span id="nt">/0</span><span id="gl"></span></div>
+  <div class="gameTools">
+    <div id="clock"><b id="tm">0:00.0</b><span id="tg"></span></div>
+    <button id="pause" aria-label="Pause"></button>
+  </div>
+  <div id="pop" aria-live="polite"></div>
+  <div id="hint"></div>
+  <div id="charge"><i></i></div>
+</div>
+<div id="free" hidden>
+  <button id="bellCount" aria-label="Bells and stations"></button>
+  <div id="tools" class="gameTools"></div>
+  <div id="guide"></div>
+  <div id="notice" role="status"></div>
+  <div id="jumpCharge"><i></i></div>
+</div>
+<aside id="tuner" aria-label="Live ride tuning" hidden></aside>
+<div id="ui"></div>
+<div id="screenHint" role="status"></div>
+<div id="wipe"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wedge" viewBox="0 0 48 40"><path d="M3 20 40 4q6 7 5 16z" fill="#ef9d15"/><path d="M3 20h42v15q0 2-2 2H5q-2 0-2-2z" fill="#ffcb3d"/><circle cx="13" cy="29" r="4" fill="#d98a12"/><circle cx="27" cy="26" r="2.8" fill="#d98a12"/><circle cx="36" cy="31" r="3.6" fill="#d98a12"/><circle cx="33" cy="14" r="2.8" fill="#c9780a"/></symbol>
+<symbol id="i-face" viewBox="0 0 48 44"><circle cx="11" cy="12" r="10"/><circle cx="37" cy="12" r="10"/><ellipse cx="24" cy="27" rx="15" ry="14"/></symbol>
+<symbol id="i-medal" viewBox="0 0 48 48"><path d="M12 2h10l4 16h-8zM36 2H26l-4 16h8z" fill="#c8202f"/><circle cx="24" cy="31" r="15"/><g fill="#0003"><circle cx="17" cy="25" r="4"/><circle cx="31" cy="25" r="4"/><ellipse cx="24" cy="33" rx="7" ry="6.4"/></g></symbol>
+</defs></svg>
+<script>/*JS*/</script>
+</body>
+</html>

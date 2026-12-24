@@ -1,0 +1,325 @@
+/* Warm brass, enamel and cream for the Lantern Hall menus. */
+:root {
+  --ivory: #fff4df;
+  --amber: #ffc358;
+  --faint: #cfbaa8;
+  --line: #ffe7b824;
+  --oak: #241812;
+}
+.icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: middle }
+.rideIcon { display: block; flex: none; filter: drop-shadow(0 2px 2px #10040065) }
+.launch {
+  --menu: clamp(255px,min(27vw,50vh),420px);
+  position: absolute; inset: 0; color: var(--ivory); display: flex; align-items: center;
+  padding-left: 8vw; pointer-events: none !important;
+  background: linear-gradient(90deg,#120905c9 0%,#170b06a3 22%,#170b0621 52%,transparent 69%),linear-gradient(0deg,#140a0680,transparent 19%);
+}
+.launch button { pointer-events: auto }
+.language {
+  position: relative; display: flex; align-items: center; justify-content: center; flex: none; gap: 8px;
+  height: 44px; min-width: 44px; border-radius: 11px; color: var(--ivory); font: 600 14px RollyText,system-ui,sans-serif;
+  background: #1c100ba6; border: 1px solid #ffe5bf2b; pointer-events: auto;
+}
+.language select { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px; opacity: 0; cursor: pointer }
+.language:focus-within { outline: 2px solid var(--amber); outline-offset: 2px }
+.language:hover { background: #1c100be8 }
+.language .icon { width: 20px; height: 20px }
+.language span { display: none }
+.launch .language { position: absolute; top: max(18px,env(safe-area-inset-top)); left: max(20px,env(safe-area-inset-left)) }
+.pauseHeading .language { margin-left: auto; margin-right: 7px }
+.card .language { background: var(--ink) }
+@media(min-width:820px) and (min-height:570px) and (orientation:landscape) {
+  .launch .language { padding: 0 14px }
+  .launch .language span { display: inline }
+}
+@media(max-width:740px) {
+  .launch .language { top: max(12px,env(safe-area-inset-top)); left: max(12px,env(safe-area-inset-left)) }
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .launch .language { left: auto; right: calc(max(12px,env(safe-area-inset-right)) + 53px) }
+  .launch #fullscreen span { display: none !important }
+  .launch #fullscreen { padding: 8px !important }
+}
+:lang(zh) :is(.mainPlay,.btn,h2,h3,#notice b,#pop div) {
+  font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-weight: 800; letter-spacing: .02em;
+}
+:lang(zh-Hant) :is(.mainPlay,.btn,h2,h3,#notice b,#pop div) { font-family: "PingFang TC","Microsoft JhengHei",system-ui,sans-serif }
+:lang(zh) .vehicles b { min-height: 1.2em }
+:lang(zh) #hint { padding: 0 10px }
+.launchMenu { width: var(--menu); display: flex; flex-direction: column; align-items: stretch; gap: clamp(9px,1.7vh,18px); margin-bottom: 2vh }
+.launch h1 { width: max-content; position: relative; z-index: 0; transform-origin: left center; transform: rotate(-5deg); font-size: min(11.2vw,19vh,176px); line-height: .98; letter-spacing: -.045em; margin: 0 0 -.06em -.045em }
+.launch h1::before, .launch h1::after { content: "ROLLY"; position: absolute; inset: 0; z-index: -1; -webkit-text-stroke: .072em #7a3613; transform: translateY(.042em) }
+.launch h1::before { z-index: -2; -webkit-text-stroke: .107em #32150d; transform: translateY(.075em); filter: drop-shadow(0 .06em .05em #160907aa) }
+.launch h1 span {
+  display: block; padding: 0 .1em 0 .04em; margin: 0 -.1em 0 -.04em;
+  background: radial-gradient(circle at 8% 63%,#dc8314 0 1.5%,transparent 1.8%),
+    radial-gradient(circle at 31% 17%,#e89c19 0 1.3%,transparent 1.6%),
+    radial-gradient(circle at 45.8% 39%,#ed9a13 0 1.2%,transparent 1.5%),
+    radial-gradient(circle at 50% 78%,#dd7516 0 1.95%,transparent 2.15%),
+    radial-gradient(circle at 66% 65%,#de7f16 0 1.5%,transparent 1.8%),
+    radial-gradient(circle at 87.5% 41%,#e99214 0 1.4%,transparent 1.7%),
+    linear-gradient(#fff6b6,#ffda62 27%,#ffb02d 74%,#ff942b);
+  background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-stroke: .012em #ffde72;
+}
+.venue { margin: .5em 0 clamp(14px,3.4vh,46px); display: flex; align-items: center; gap: 1em; font-size: clamp(13px,1.18vw,18px); font-weight: 650; letter-spacing: .19em; text-transform: uppercase; text-shadow: 0 2px 7px #000a; white-space: nowrap }
+.venue::before,.venue::after { content: ""; height: 1px; background: #fdd388b0; flex: 1 }
+.mainPlay,.subMenu button,.tuneLaunch,.subBtn,.stations button {
+  display: flex; justify-content: center; align-items: center; gap: .62em; border-radius: 14px;
+  transition: background .16s,transform .16s,box-shadow .16s; font-weight: 650;
+}
+.mainPlay {
+  background: linear-gradient(#ffcf68,#ffae35); box-shadow: 0 5px 0 #ab5616,0 10px 18px #16070061,inset 0 1px 0 #fff5bd;
+  color: #3b1b0a; font: 400 clamp(20px,1.94vw,29px)/1 "RollyDisplay",Impact,sans-serif;
+  padding: .72em 1em; margin-bottom: 5px;
+}
+.mainPlay .icon { width: 1.06em; height: 1.06em }
+.mainPlay .icon:last-child:not(:first-child) { margin-left: auto }
+.mainPlay:hover { transform: translateY(-2px); filter: brightness(1.09) }
+.mainPlay:active { transform: translateY(4px); box-shadow: 0 1px 0 #ab5616 }
+:where(.launch,.board) :focus-visible { outline: 2px solid #fff0c7; outline-offset: 5px }
+.subMenu,.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.subMenu button,.subBtn,.stations button {
+  padding: .85em .8em; color: var(--ivory); background: #38251ed9;
+  box-shadow: inset 0 0 0 1px #ffdf9d3d, 0 2px 0 #16090677;
+  font-size: clamp(15px,1.3vw,19px);
+}
+.subBtn,.stations button { font-size: 15px }
+.subMenu button:hover,.subBtn:hover,.stations button:hover { background: #563825; transform: translateY(-1px) }
+.subMenu .icon,.subBtn .icon { color: var(--amber) }
+.tuneLaunch { padding: 10px 8px; font-size: clamp(14px,1.1vw,18px); font-weight: 550; text-shadow: 0 1px 7px #140907 }
+.tuneLaunch:hover { color: var(--amber) }
+.tuneLaunch kbd,#tuner kbd { min-width: 0; background: #fff7e713; box-shadow: inset 0 0 0 1px #fff0d14d; color: inherit; padding: 3px 8px; font-size: .85em; font-weight: 600; border-radius: 6px }
+.rideDock {
+  position: absolute; bottom: 4.2vh; left: 68.6%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+.rideDock>div { display: flex; gap: clamp(4px,.75vw,13px) }
+.rideDock button {
+  position: relative; display: grid; place-items: center; width: clamp(39px,6.2vh,67px); aspect-ratio: 1;
+  border: 1px solid #ffe3b84a; background: #281710d9; border-radius: 15px; padding: .25em;
+  box-shadow: 0 4px 11px #1a090750; transition: transform .18s, border-color .18s;
+}
+.rideDock button:hover { transform: translateY(-4px) }
+.rideDock button[aria-pressed=true] { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber),0 0 16px #ffba4d60; background: #6b411a }
+.rideDock button span { position: absolute; bottom: -4px; right: -3px; font: 700 11px/17px RollyText,sans-serif; background: #39241b; border-radius: 50%; width: 17px; color: var(--ivory) }
+.rideDock button[aria-pressed=true] span { background: var(--amber); color: var(--oak) }
+.rideDock .rideIcon { width: 100%; height: 100% }
+.rideDock strong { font-size: 14px; font-weight: 600; text-shadow: 0 2px 5px #140807, 0 0 12px #140807 }
+/* Controller focus must stay distinct from the amber equipped state, even
+   after a pointer click makes the browser suppress :focus-visible. */
+.pad :is(#ui,#tuner) :is(button,input):focus, .pad #ui .language:focus-within {
+  outline: 3px solid #fff6d6; outline-offset: 2px;
+  box-shadow: 0 0 0 3px #342015, 0 0 0 7px #342015aa;
+}
+.pad #tuner :is(button,input):focus { outline-width: 2px; outline-offset: 1px; box-shadow: 0 0 0 2px #35251a }
+.pad #tuner .settings { scroll-padding: 5px }
+.pad .sheet { scroll-padding: 12px }
+.pad .language:focus-within::after {
+  content: attr(data-choice); position: absolute; top: calc(100% + 8px); left: 0; z-index: 1;
+  background: var(--oak); padding: 5px 10px; border-radius: 7px; white-space: nowrap; color: var(--ivory);
+}
+.pad .pauseHeading .language:focus-within::after { left: auto; right: 0 }
+@media(max-height:560px) and (orientation:landscape) {
+  .pad .launch .language:focus-within::after { left: auto; right: 0 }
+}
+.pad .rideDock button span, .pad .vehicles kbd, .pad #tuner .rides sup, .pad .shortcuts, .padHints { display: none }
+.pad .padHints, .padHints span {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-weight: 600; font-size: 14px; white-space: nowrap;
+}
+.pad .padHints { margin-top: 20px; flex-wrap: wrap; gap: 9px 18px }
+.pad .launchMenu .padHints { margin-top: 4px; text-shadow: 0 1px 4px #170b05 }
+.padHints kbd {
+  display: grid; place-items: center; height: 21px; min-width: 0;
+  padding: 0 5px; margin: 0; background: #9cdcff; color: #251912; font-size: 13px; box-shadow: 0 2px 0 #170a054d;
+}
+.padHints kbd[data-face] { border-radius: 50%; width: 21px; padding: 0 }
+.pad kbd[data-face=A] { background: #a4e9a6 }
+.pad kbd[data-face=B] { background: #ff9784 }
+.pad kbd[data-face=X] { background: #9cdcff }
+#hint kbd[data-face], #guide kbd[data-face] {
+  border-radius: 50%; padding: 0; min-width: 0; width: 1.7em; line-height: 1.7;
+  box-shadow: 0 2px 4px #1c0804a3;
+}
+.padHints .adjust, .col:has(input:focus) ~ .padHints .choose { display: none }
+.col:has(input:focus) ~ .padHints .adjust { display: flex }
+@media(max-width:1100px), (max-height:600px) {
+  .pad .padHints { gap: 6px 12px; margin-top: 12px }
+  .padHints span { gap: 4px; font-size: 12px }
+  .padHints kbd { height: 18px; font-size: 12px }
+  .padHints kbd[data-face] { width: 18px }
+}
+@media(max-aspect-ratio:96/100) {
+  .pad .rideDock { bottom: calc(max(3.2vh,18px) + 219px) }
+}
+/* In play, the key legend fades out on its own. */
+#free { position: fixed; inset: 0; pointer-events: none; color: white; font-size: 14px }
+.touch,.launch,.pauseHeading { --tool-size: 44px }
+#bellCount,.gameTools button,#fullscreen {
+  pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: var(--tool-size,38px); min-width: var(--tool-size,38px);
+  color: var(--ivory); border-radius: 11px; font-weight: 600;
+  padding: 8px 11px; background: #1c100ba6; border: 1px solid #ffe5bf2b; text-shadow: 0 1px 3px #1c100b;
+}
+.gameTools,.launch #fullscreen {
+  position: absolute; top: max(18px,env(safe-area-inset-top)); right: max(20px,env(safe-area-inset-right));
+}
+.gameTools { display: flex; align-items: flex-start; gap: 7px }
+#bellCount { position: absolute; left: max(20px,env(safe-area-inset-left)); top: max(18px,env(safe-area-inset-top)); font-size: 16px; min-width: 91px }
+#bellCount .icon { color: var(--amber) } #bellCount small { font-weight: 500; color: #e8d9cc }
+.gameTools button:hover,#bellCount:hover,#fullscreen:hover { background: #1c100be8 }
+#fullscreen,.gameTools [data-tool=pause],#pause { padding: 8px; font: 600 14px RollyText,sans-serif; touch-action: manipulation }
+#fullscreen .icon { width: 20px; height: 20px }
+#fullscreen span { display: none }
+.pauseHeading { display: flex; align-items: center; justify-content: space-between }
+.card #fullscreen { background: var(--ink) }
+@media(min-width:620px) and (orientation:landscape), (min-width:1024px) {
+  .launch #fullscreen { padding: 8px 15px }
+  .launch #fullscreen span { display: inline }
+}
+#screenHint {
+  position: fixed; top: calc(max(18px,env(safe-area-inset-top)) + 65px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(380px,90vw); border-radius: 14px; padding: 12px 16px; pointer-events: none;
+  color: var(--ivory); background: #241812f5; border: 1px solid var(--line); text-align: center; font-size: 15px;
+}
+#screenHint:empty { display: none }
+#guide {
+  position: absolute; bottom: max(22px,4%); left: 5%; width: 90%; display: flex; flex-wrap: wrap;
+  align-items: baseline; justify-content: center; gap: 10px 20px;
+  color: var(--ivory); font-size: clamp(13px,1vw,17px); font-weight: 600;
+  text-shadow: 0 1px 6px #0d0402,0 1px 2px #0d0402; transition: opacity .6s;
+}
+#guide span { white-space: nowrap }
+#guide kbd { padding: 3px 7px; margin: 0 2px 0 1px; min-width: 20px; font: 700 .96em/1.25 RollyText,sans-serif; box-shadow: 0 2px 4px #1c0804a3; border-radius: 5px }
+#guide.fade,.tuning #guide,.tuning #tools,.touch #guide span { opacity: 0; pointer-events: none }
+.tuning #tools { display: none }
+#notice {
+  position: absolute; top: 10%; left: 0; width: 100%; text-align: center;
+  opacity: 0; transform: translateY(-8px); transition: opacity .2s,transform .2s;
+  color: var(--ivory); text-shadow: 0 2px 6px #1c100b,0 0 16px #1c100b;
+}
+#notice.visible { opacity: 1; transform: none }
+#notice b { display: block; color: var(--amber); font: 400 clamp(20px,2vw,34px)/1.2 "RollyDisplay",sans-serif; margin-bottom: 4px }
+#jumpCharge { position: absolute; left: 50%; bottom: 15%; width: 124px; height: 10px; background: #170c09b3; border: 1px solid #ffdba24f; padding: 2px; border-radius: 10px; opacity: 0; transition: opacity .2s; transform: translateX(-50%) }
+#jumpCharge i { display: block; height: 100%; width: var(--power); border-radius: 10px; background: #ffe79e; box-shadow: 0 0 10px #ffb740 }
+#jumpCharge.visible { opacity: 1 }
+.tuning #jumpCharge,.tuning #notice { margin-left: calc(-.5 * min(420px,34vw)) }
+.touch #guide span { display: none }
+.touch #guide::after { content: attr(data-touch); max-width: 450px; text-align: center }
+.touch .tuneLaunch kbd,.touch .rideDock button span,.touch #tuner [data-close] kbd { display: none }
+/* Shared overlays */
+.sheet { align-items: safe center }
+.sheet.dusk { background: #130b0761; color: var(--ivory) }
+.board { width: min(850px,100%); background: linear-gradient(135deg,#35251cf7,#1f1410f7); border: 1px solid #e4b47a57; padding: clamp(18px,3vw,32px); border-radius: 24px; box-shadow: 0 15px 60px #10080388 }
+.board h2 { font-size: clamp(24px,3.6vw,42px); letter-spacing: -.025em }
+.board .subBtn { min-height: 44px; border-radius: 12px; padding: 10px 14px }
+.board .head { margin-bottom: 22px }
+.board p { color: #dfcdb9; margin: 0; font-size: 15px; font-weight: 450 }
+.board .pair { gap: 10px }
+.board.pauseMenu { max-width: 446px }
+.board .shortcuts { margin-top: 20px; text-align: center; font-size: 13px }
+.shortcuts kbd { margin: 0 3px 0 8px; min-width: 18px; padding: 1px 4px; border-radius: 4px; box-shadow: none }
+.touch .shortcuts { display: none }
+.board input { accent-color: var(--amber) }
+.vehicles { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px }
+.vehicles button,.stationList button { border: 1px solid var(--line); background: #ffffff0a; border-radius: 15px; text-align: left; box-shadow: none }
+.vehicles button { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 18px 10px }
+.vehicles .rideIcon { width: min(100%,82px) }
+.vehicles b { line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; font-size: 17px }
+.vehicles small { opacity: .82; line-height: 1.36; font-weight: 400; margin-bottom: 6px }
+.vehicles span { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: auto; font-size: 14px; font-weight: 650; min-height: 24px }
+.vehicles kbd { min-width: 20px; padding: 2px; border-radius: 6px; font-size: 12px; background: #fff1dc18; box-shadow: none; color: var(--ivory) }
+.vehicles button:hover,.stationList button:hover { background: #ffdaa41c }
+.vehicles button[aria-pressed=true] { color: #3b1b0a; background: #ffc35b; border-color: #fff5ba }
+.garageFoot { display: flex; align-items: center; gap: 20px; margin-top: 22px }
+.garageFoot button { flex: none }
+.garageFoot svg { width: 22px; height: 20px }
+.stationList { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.board.stations { width: min(950px,100%) }
+.stationBody { display: grid; grid-template-columns: 1fr 282px; gap: 26px; align-items: center; margin-top: 18px }
+.stationList button { min-height: 43px; padding: 9px 13px; justify-content: start; gap: 10px }
+.stationList button:first-child { grid-column: 1 / -1 }
+.stations .stationList button.rung { color: #b7dda3 }
+.stations button.rung .icon { color: #a4d78c }
+.stations .stationList button.linked { background: #ffdaa41c; border-color: #eca54c7d }
+.floorPlan {
+  position: relative; width: 100%; aspect-ratio: 7/9; border-radius: 14px; background: #21170e;
+  border: 1px solid #ddaa6c59; box-shadow: 0 0 20px #0006 inset;
+}
+.floorPlan>svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.floorPlan .pin {
+  position: absolute; transform: translate(-50%,-50%); width: 25px; height: 25px; padding: 0; border-radius: 50%;
+  min-height: 0; background: #ffcf70; border: 2px solid #39251a; font-size: 13px; font-weight: 700; color: var(--oak);
+  box-shadow: 0 1px 5px #0004;
+}
+.floorPlan .pin.rung { background: #a4d78c }
+.floorPlan .pin:hover,.floorPlan .pin.linked { background: #fff2d5; transform: translate(-50%,-50%) scale(1.24); z-index: 1 }
+.location {
+  display: block; position: absolute; width: 19px; height: 19px; background: #96edff; pointer-events: none;
+  clip-path: polygon(50% 0%,100% 100%,50% 79%,0% 100%); filter: drop-shadow(1px 3px 2px black)
+}
+@media(max-width:875px), (max-height:547px) {
+  .floorPlan { display: none }
+  .stationBody { display: block }
+  .board.stations { width: min(690px,100%) }
+}
+.stations button small { color: var(--faint); font-variant-numeric: tabular-nums }
+.stations button .icon { margin-left: auto; color: var(--amber) }
+@media(max-aspect-ratio: 96/100) {
+  .launch { align-items: end; justify-content: center; padding: 0 6vw max(3.2vh,18px); background: linear-gradient(#14090879,transparent 22%,transparent 43%,#140908cd 85%); --menu:min(86vw,395px) }
+  .launchMenu { margin: 0; gap: 10px }
+  .launch h1 { position: absolute; top: 4.5vh; left: 50%; margin: 0; transform: translateX(-50%) rotate(-4deg); transform-origin: center; font-size: min(19vw,11vh) }
+  .venue { position: absolute; top: 15vh; left: 50%; transform: translateX(-50%); margin: 0; font-size: 12px }
+  .rideDock { bottom: calc(max(3.2vh,18px) + 187px); left: 50% }
+  .rideDock strong { display: none }
+  .rideDock button { width: clamp(38px,10.5vw,55px); border-radius: 12px }
+  .mainPlay { font-size: 20px; height: 56px }
+  .subMenu button { height: 46px }
+  .tuneLaunch { height: 38px; padding: 5px }
+}
+@media(max-height:690px) and (min-aspect-ratio: 96/100) {
+  .launch { padding-left: 7vw }
+  .rideDock { bottom: 2vh } .rideDock strong { display: none }
+  .launchMenu { gap: 10px; margin-bottom: 0 }
+  .subMenu button { padding: .62em }
+  .mainPlay { padding: .56em .72em }
+  .venue { margin-bottom: 10px }
+}
+@media(max-height:480px) {
+  .launch { --menu: min(44vw,245px) }
+  .launchMenu,.subMenu { gap: 7px }
+  .launch h1 { font-size: min(11vw,17vh) }
+  .tuneLaunch { padding: 4px }
+  .rideDock button { width: 34px; border-radius: 10px }
+  .rideDock button span,.venue::before,.venue::after { display: none }
+  .venue { margin: 2px 0 8px; font-size: 11px }
+  #guide { display: none }
+}
+@media(max-width:740px){
+  .gameTools,.launch #fullscreen { right: max(12px,env(safe-area-inset-right)); top: max(12px,env(safe-area-inset-top)) }
+  #tools span { display: none }
+  #bellCount { left: max(12px,env(safe-area-inset-left)); top: max(12px,env(safe-area-inset-top)); font-size: 14px; min-width: 72px }
+  .vehicles,.stationList { grid-template-columns: 1fr; gap: 8px }
+  .stationList button { padding: 9px 12px }
+  .vehicles button { flex-direction: row; padding: 10px; justify-content: space-between; text-align: left }
+  .vehicles .rideIcon { width: 46px } .vehicles small { display: none }
+  .vehicles b { margin-right: auto; font-size: 15px }
+  .vehicles span { margin-top: 0; min-width: 70px }
+  .garageFoot { flex-wrap: wrap; gap: 12px }
+  .garageFoot p { font-size: 14px }
+  .board .subBtn { font-size: 14px; padding: 8px }
+  #guide { font-size: 12px; bottom: 3.5% }
+  .tuning #jumpCharge,.tuning #notice { margin-left: 0 }
+  .tuning #jumpCharge { bottom: min(66dvh,670px) }
+}
+@media(max-height:710px) and (max-aspect-ratio:96/100) {
+  .rideDock { display: none }
+  .venue { display: none }
+  .launchMenu { gap: 6px } .mainPlay { height: 45px }
+}
+@media(max-width:360px) {
+  .gameTools { gap: 4px }
+  #bellCount { padding: 8px; gap: 4px }
+  .launch h1 { font-size: min(18vw,11vh) }
+}
