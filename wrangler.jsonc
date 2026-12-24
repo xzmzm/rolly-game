@@ -1,0 +1,6 @@
+{
+  // The deploy script supplies the Worker name from CLOUDFLARE_WORKER_NAME.
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist/web", "not_found_handling": "404-page" },
+  "preview_urls": false
+}

@@ -1,0 +1,9 @@
+// what counts as a prank: name, and the hint the notebook gives before you find it
+export const PRANKS = {
+  wake: ['Rise and shine', 'Make enough noise to wake the cat'], razz: ['Raspberry', 'Blow a raspberry right in front of its nose'], pancake: ['Pancake', 'Dodge late, next to a wall'], hole: ['Missed me', 'Dive into a mouse hole with the cat on your tail'],
+  trap: ['Snap', 'Lead it across a mousetrap'], rake: ['Rake in the face', 'Lead it over the rake'], anvil: ['Special delivery', 'Red button in the hall. Mind the cross'], flour: ['Ghost cat', 'Red button in the kitchen. Mind the cross'], pan: ['Ding dong', 'Red button by the kitchen table, cat in the doorway'],
+  slip: ['Slippery when wet', 'Spill something, or find a banana'], marbles: ['Lost its marbles', 'Things that roll do not belong under paws'], skate: ['Get your skates on', 'Leave the roller skate in its way'], vacuum: ['Suction', 'Cat tails and robot vacuums do not mix'], lift: ['Thanks for the lift', 'Wait on the low end of the seesaw'],
+  pie: ['Dessert first', 'Throw a cream pie'], food: ['Egg on its face', 'Throw an egg or a tomato'], bonk: ['Heads up', 'Hit it with something heavy'], hat: ['New hat', 'Drop a pot over its ears'], doodle: ['Portrait of a cat', 'It naps. You find a pen'], belly: ['Belly flop', 'Jump on the sleeping cat'],
+  alarm: ['Five more minutes', 'Bring the alarm clock to bed'], machine: ['The machine', 'Tip the first domino'], dog: ['Good dog', 'Ring for the dog with the cat close by'], dark: ['Lights out', 'Pull the curtain cord in the middle of a chase'], tune: ['Three blind mice', 'Follow the light on the floor piano'], bite: ['Not on the menu', 'Wriggle out of its paws'],
+};
+export const GOAL = [8, 14, 20], TOTAL = Object.keys(PRANKS).length; // home opens at 8; bronze, silver, gold

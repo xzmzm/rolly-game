@@ -1,0 +1,26 @@
+{
+  "name": "rolly",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "A mouse, a cheese wheel, and a long way down.",
+  "scripts": {
+    "assets": "node tools/assets.mjs",
+    "build": "node tools/build.mjs",
+    "build:web": "node tools/web.mjs",
+    "check:web": "node tools/webcheck.mjs",
+    "deploy": "node tools/web.mjs --deploy",
+    "dev": "node tools/serve.mjs",
+    "test": "node --test tools/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}
