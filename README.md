@@ -1,6 +1,12 @@
 # Rolly
 
-A mouse, a cheese wheel, and a long way down. Open [Rolly.html](Rolly.html) on GitHub, choose **Download raw file**, then open the saved file in a WebGL 2 browser to play offline.
+A mouse, a cheese wheel, and a long way down.
+
+[Play the Claude Opus 5.6 version](https://rolly-opus.mirthilo.com/) to explore **The cellar** or wake the cat in **Rude Awakening**.
+
+For **Lantern Hall**, [play the Astra version](https://rolly-astra.mirthilo.com/) or [go back to the `main` branch](https://github.com/xzmzm/rolly-game/tree/main) to browse its source.
+
+To play offline, open [Rolly.html](Rolly.html) on GitHub, choose **Download raw file**, then open the saved file in a WebGL 2 browser.
 
 | | Keyboard | Gamepad | Touch |
 |---|---|---|---|
