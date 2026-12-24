@@ -1,6 +1,10 @@
 # Rolly
 
-Open [Rolly.html](Rolly.html) on GitHub, choose **Download raw file**, then open the saved file in a WebGL 2 browser to play offline. Choose **Free ride** for Lantern Hall, **Courses** for six time trials, or **Garage** to choose a ride.
+[Play Rolly online](https://rolly-astra.mirthilo.com/). Choose **Free ride** for Lantern Hall, **Courses** for six time trials, or **Garage** to choose a ride.
+
+Claude Opus 5.6 created [a second version of Rolly](https://rolly-opus.mirthilo.com/) with **The cellar** and **Rude Awakening**. Its source is on the [`claude-v2`](https://github.com/xzmzm/rolly-game/tree/claude-v2) branch.
+
+To play offline, open [Rolly.html](Rolly.html) on GitHub, choose **Download raw file**, then open the saved file in a WebGL 2 browser.
 
 Rolly follows your browser’s language preferences and supports English, 简体中文 and 繁體中文. Use the globe on the title or pause screen to save a choice or return to **System**. The loading screen shows four steps and offers **Try again** if a download fails or takes unusually long.
 
